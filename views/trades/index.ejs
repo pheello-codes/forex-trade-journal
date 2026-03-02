@@ -1,0 +1,69 @@
+<%- include('../partials/header') %>
+
+<div class="row mb-4">
+    <div class="col">
+        <h2><i class="fas fa-list"></i> Trade History</h2>
+    </div>
+    <div class="col-auto">
+        <a href="/trades/add" class="btn btn-primary"><i class="fas fa-plus"></i> New Trade</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <% if (trades && trades.length > 0) { %>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Pair</th>
+                        <th>Dir</th>
+                        <th>Entry</th>
+                        <th>Exit</th>
+                        <th>P&L</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% trades.forEach(trade => { %>
+                    <tr>
+                        <td><%= new Date(trade.date).toLocaleDateString() %></td>
+                        <td><strong><%= trade.currencyPair %></strong></td>
+                        <td>
+                            <span class="badge <%= trade.direction==='buy'?'bg-success':'bg-danger' %>">
+                                <%= trade.direction.toUpperCase() %>
+                            </span>
+                        </td>
+                        <td><%= trade.entryPrice %></td>
+                        <td><%= trade.exitPrice||'-' %></td>
+                        <td>
+                            <% if (trade.netProfit!=null) { %>
+                                <span class="<%= trade.netProfit>0?'text-success':'text-danger' %>">$<%= trade.netProfit.toFixed(2) %></span>
+                            <% } else { %>-<% } %>
+                        </td>
+                        <td><span class="badge <%= trade.status==='closed'?'bg-secondary':'bg-warning' %>"><%= trade.status %></span></td>
+                        <td>
+                            <a href="/trades/edit/<%= trade.id %>" class="btn btn-sm btn-info"><i class="fas fa-edit"></i></a>
+                            <% if (trade.status==='open') { %>
+                                <a href="/trades/close/<%= trade.id %>" class="btn btn-sm btn-warning"><i class="fas fa-check"></i></a>
+                            <% } %>
+                            <form method="POST" action="/trades/delete/<%= trade.id %>" style="display:inline;" onsubmit="return confirm('Delete this trade?');">
+                                <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+        <% } else { %>
+            <p class="text-muted text-center py-3">
+                <i class="fas fa-inbox"></i> No trades yet. <a href="/trades/add">Add trade</a>
+            </p>
+        <% } %>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

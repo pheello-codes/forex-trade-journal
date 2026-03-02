@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-white">
+                <h4 class="mb-0"><i class="fas fa-check-circle"></i> Close Trade</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/trades/close/<%= trade.id %>">
+                    <div class="mb-3">
+                        <label class="form-label">Currency Pair</label>
+                        <p><strong><%= trade.currencyPair %></strong></p>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="exitPrice" class="form-label">Exit Price *</label>
+                            <input type="number" step="0.00001" class="form-control" id="exitPrice" name="exitPrice" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="exitTime" class="form-label">Exit Time</label>
+                            <input type="time" class="form-control" id="exitTime" name="exitTime">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="commission" class="form-label">Commission</label>
+                            <input type="number" step="0.01" class="form-control" id="commission" name="commission" value="0">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="swapFees" class="form-label">Swap Fees</label>
+                            <input type="number" step="0.01" class="form-control" id="swapFees" name="swapFees" value="0">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="disciplineScore" class="form-label">Discipline Score</label>
+                            <input type="number" min="1" max="10" class="form-control" id="disciplineScore" name="disciplineScore">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="lessonsLearned" class="form-label">Lessons Learned / Notes</label>
+                        <textarea class="form-control" id="lessonsLearned" name="lessonsLearned" rows="3"></textarea>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/trades" class="btn btn-secondary me-md-2"><i class="fas fa-times"></i> Cancel</a>
+                        <button type="submit" class="btn btn-warning"><i class="fas fa-save"></i> Close Trade</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

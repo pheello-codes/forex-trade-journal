@@ -1,0 +1,238 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-plus-circle"></i> Add New Trade</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/trades/add">
+                    <!-- Basic Trade Information -->
+                    <h5 class="border-bottom pb-2 mb-3">Trade Details</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date" class="form-label">Date *</label>
+                            <input type="date" class="form-control" id="date" name="date" 
+                                   value="<%= new Date().toISOString().split('T')[0] %>" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="time" class="form-label">Time *</label>
+                            <input type="time" class="form-control" id="time" name="time" 
+                                   value="<%= new Date().toTimeString().slice(0,5) %>" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="currencyPair" class="form-label">Currency Pair *</label>
+                            <select class="form-select" id="currencyPair" name="currencyPair" required>
+                                <option value="">Select pair</option>
+                                <option value="EUR/USD">EUR/USD</option>
+                                <option value="GBP/USD">GBP/USD</option>
+                                <option value="USD/JPY">USD/JPY</option>
+                                <option value="USD/CHF">USD/CHF</option>
+                                <option value="AUD/USD">AUD/USD</option>
+                                <option value="USD/CAD">USD/CAD</option>
+                                <option value="NZD/USD">NZD/USD</option>
+                                <option value="XAU/USD">XAU/USD (Gold)</option>
+                                <option value="XAG/USD">XAG/USD (Silver)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="direction" class="form-label">Direction *</label>
+                            <select class="form-select" id="direction" name="direction" required>
+                                <option value="buy">Buy (Long)</option>
+                                <option value="sell">Sell (Short)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="entryPrice" class="form-label">Entry Price *</label>
+                            <input type="number" step="0.00001" class="form-control" id="entryPrice" 
+                                   name="entryPrice" placeholder="1.12345" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="positionSize" class="form-label">Position Size (lots) *</label>
+                            <input type="number" step="0.01" class="form-control" id="positionSize" 
+                                   name="positionSize" placeholder="0.10" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="timeframe" class="form-label">Timeframe</label>
+                            <select class="form-select" id="timeframe" name="timeframe">
+                                <option value="">Select</option>
+                                <option value="M1">M1</option>
+                                <option value="M5">M5</option>
+                                <option value="M15">M15</option>
+                                <option value="M30">M30</option>
+                                <option value="H1">H1</option>
+                                <option value="H4">H4</option>
+                                <option value="D1">D1</option>
+                                <option value="W1">W1</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Risk Management -->
+                    <h5 class="border-bottom pb-2 mb-3 mt-4">Risk Management</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="stopLoss" class="form-label">Stop Loss</label>
+                            <input type="number" step="0.00001" class="form-control" id="stopLoss" 
+                                   name="stopLoss" placeholder="1.12200">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="takeProfit" class="form-label">Take Profit</label>
+                            <input type="number" step="0.00001" class="form-control" id="takeProfit" 
+                                   name="takeProfit" placeholder="1.12450">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="riskRewardRatio" class="form-label">Risk/Reward</label>
+                            <input type="text" class="form-control" id="riskRewardRatio" 
+                                   name="riskRewardRatio" readonly placeholder="Auto-calculated">
+                        </div>
+                    </div>
+                    
+                    <!-- Strategy & Analysis -->
+                    <h5 class="border-bottom pb-2 mb-3 mt-4">Strategy & Analysis</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="strategy" class="form-label">Strategy Used</label>
+                            <input type="text" class="form-control" id="strategy" name="strategy" 
+                                   placeholder="e.g., Breakout, Trend Following, Support/Resistance">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="session" class="form-label">Trading Session</label>
+                            <select class="form-select" id="session" name="session">
+                                <option value="">Select</option>
+                                <option value="asia">Asian Session</option>
+                                <option value="london">London Session</option>
+                                <option value="newyork">New York Session</option>
+                                <option value="overlap">Session Overlap</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="marketCondition" class="form-label">Market Condition</label>
+                            <select class="form-select" id="marketCondition" name="marketCondition">
+                                <option value="">Select</option>
+                                <option value="trending">Trending</option>
+                                <option value="ranging">Ranging</option>
+                                <option value="volatile">Volatile</option>
+                                <option value="quiet">Quiet</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="confidenceLevel" class="form-label">Confidence Level (1-10)</label>
+                            <input type="number" class="form-control" id="confidenceLevel" 
+                                   name="confidenceLevel" min="1" max="10" placeholder="7">
+                        </div>
+                    </div>
+                    
+                    <!-- Psychology -->
+                    <h5 class="border-bottom pb-2 mb-3 mt-4">Psychology </h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="emotions" class="form-label">Emotions Before Trade</label>
+                            <select class="form-select" id="emotions" name="emotions">
+                                <option value="">Select</option>
+                                <option value="calm">Calm</option>
+                                <option value="confident">Confident</option>
+                                <option value="anxious">Anxious</option>
+                                <option value="excited">Excited</option>
+                                <option value="fearful">Fearful</option>
+                                <option value="greedy">Greedy</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="tags" class="form-label">Tags</label>
+                            <input type="text" class="form-control" id="tags" name="tags" 
+                                   placeholder="breakout, eurusd, monday (comma separated)">
+                        </div>
+                    </div>
+                    
+                    <!-- Trade Rationale -->
+                    <h5 class="border-bottom pb-2 mb-3 mt-4">Trade Notes</h5>
+                    
+                    <div class="mb-3">
+                        <label for="tradeRationale" class="form-label">Why did you enter this trade?</label>
+                        <textarea class="form-control" id="tradeRationale" name="tradeRationale" 
+                                  rows="3" placeholder="Describe your analysis and reasoning..."></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="newsImpact" name="newsImpact">
+                            <label class="form-check-label" for="newsImpact">
+                                Was there any major news/economic data?
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3" id="newsField" style="display: none;">
+                        <label for="newsDescription" class="form-label">Describe the news impact</label>
+                        <textarea class="form-control" id="newsDescription" name="newsDescription" 
+                                  rows="2"></textarea>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/trades" class="btn btn-secondary me-md-2">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Trade
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Show/hide news field
+document.getElementById('newsImpact').addEventListener('change', function() {
+    document.getElementById('newsField').style.display = this.checked ? 'block' : 'none';
+});
+
+// Auto-calculate risk/reward ratio
+function calculateRR() {
+    const entry = parseFloat(document.getElementById('entryPrice').value);
+    const stop = parseFloat(document.getElementById('stopLoss').value);
+    const target = parseFloat(document.getElementById('takeProfit').value);
+    const direction = document.getElementById('direction').value;
+    
+    if (entry && stop && target) {
+        let risk, reward;
+        if (direction === 'buy') {
+            risk = entry - stop;
+            reward = target - entry;
+        } else {
+            risk = stop - entry;
+            reward = entry - target;
+        }
+        
+        if (risk > 0 && reward > 0) {
+            const rr = (reward / risk).toFixed(2);
+            document.getElementById('riskRewardRatio').value = `1:${rr}`;
+        }
+    }
+}
+
+document.getElementById('entryPrice').addEventListener('input', calculateRR);
+document.getElementById('stopLoss').addEventListener('input', calculateRR);
+document.getElementById('takeProfit').addEventListener('input', calculateRR);
+document.getElementById('direction').addEventListener('change', calculateRR);
+</script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,75 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-edit"></i> Edit Trade</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/trades/edit/<%= trade.id %>">
+                    <!-- reuse structure from add form but prefill values -->
+                    <!-- Basic Trade Information -->
+                    <h5 class="border-bottom pb-2 mb-3">Trade Details</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date" class="form-label">Date *</label>
+                            <input type="date" class="form-control" id="date" name="date" 
+                                   value="<%= trade.date %>" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="time" class="form-label">Time *</label>
+                            <input type="time" class="form-control" id="time" name="time" 
+                                   value="<%= trade.time %>" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="currencyPair" class="form-label">Currency Pair *</label>
+                            <select class="form-select" id="currencyPair" name="currencyPair" required>
+                                <option value="">Select pair</option>
+                                <% ['EUR/USD','GBP/USD','USD/JPY','USD/CHF','AUD/USD','USD/CAD','NZD/USD','XAU/USD','XAG/USD'].forEach(pair=>{ %>
+                                    <option value="<%= pair %>" <%= trade.currencyPair===pair?'selected':'' %>><%= pair %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="direction" class="form-label">Direction *</label>
+                            <select class="form-select" id="direction" name="direction" required>
+                                <option value="buy" <%= trade.direction==='buy'?'selected':'' %>>Buy (Long)</option>
+                                <option value="sell" <%= trade.direction==='sell'?'selected':'' %>>Sell (Short)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="entryPrice" class="form-label">Entry Price *</label>
+                            <input type="number" step="0.00001" class="form-control" id="entryPrice" 
+                                   name="entryPrice" value="<%= trade.entryPrice %>" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="positionSize" class="form-label">Position Size (lots) *</label>
+                            <input type="number" step="0.01" class="form-control" id="positionSize" 
+                                   name="positionSize" value="<%= trade.positionSize %>" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="timeframe" class="form-label">Timeframe</label>
+                            <select class="form-select" id="timeframe" name="timeframe">
+                                <% ['','M1','M5','M15','M30','H1','H4','D1','W1'].forEach(tf=>{ %>
+                                    <option value="<%= tf %>" <%= trade.timeframe===tf?'selected':'' %>><%= tf %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Additional fields can follow pattern from add form -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a href="/trades" class="btn btn-secondary me-md-2"><i class="fas fa-times"></i> Cancel</a>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Update</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

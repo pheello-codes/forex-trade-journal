@@ -1,0 +1,244 @@
+<%- include('../partials/header') %>
+
+<!-- Welcome Section -->
+<div class="row mb-4">
+    <div class="col">
+        <h2>
+            <i class="fas fa-tachometer-alt text-primary"></i> 
+            Dashboard
+        </h2>
+        <p class="text-muted">Welcome back, <%= currentUser.firstName || currentUser.username %>!</p>
+    </div>
+    <div class="col-auto">
+        <a href="/trades/add" class="btn btn-primary">
+            <i class="fas fa-plus"></i> New Trade
+        </a>
+        <a href="/trades/export" class="btn btn-success">
+            <i class="fas fa-download"></i> Export Data
+        </a>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card positive h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total P&L</h6>
+                <h3 class="<%= stats.totalProfit >= 0 ? 'text-success' : 'text-danger' %>">
+                    $<%= stats.totalProfit %>
+                </h3>
+                <small class="text-muted">
+                    <i class="fas fa-chart-line"></i> All-time performance
+                </small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card neutral h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Win Rate</h6>
+                <h3 class="text-info"><%= stats.winRate %>%</h3>
+                <small class="text-muted">
+                    <i class="fas fa-trophy"></i> <%= stats.winningTrades %> wins / <%= stats.losingTrades %> losses
+                </small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card positive h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Avg Win</h6>
+                <h3 class="text-success">$<%= stats.avgWin %></h3>
+                <small class="text-muted">
+                    <i class="fas fa-arrow-up"></i> Average winning trade
+                </small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card negative h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Avg Loss</h6>
+                <h3 class="text-danger">$<%= stats.avgLoss %></h3>
+                <small class="text-muted">
+                    <i class="fas fa-arrow-down"></i> Average losing trade
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Performance Chart -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-chart-line text-primary"></i> Monthly Performance</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="performanceChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Open Positions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-clock text-warning"></i> Open Positions</h5>
+                <span class="badge bg-warning"><%= openTrades.length %> open</span>
+            </div>
+            <div class="card-body">
+                <% if (openTrades.length > 0) { %>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Pair</th>
+                                <th>Direction</th>
+                                <th>Entry</th>
+                                <th>Size</th>
+                                <th>S/L</th>
+                                <th>T/P</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% openTrades.forEach(trade => { %>
+                            <tr>
+                                <td><%= new Date(trade.date).toLocaleDateString() %></td>
+                                <td><strong><%= trade.currencyPair %></strong></td>
+                                <td>
+                                    <span class="badge <%= trade.direction === 'buy' ? 'bg-success' : 'bg-danger' %>">
+                                        <%= trade.direction.toUpperCase() %>
+                                    </span>
+                                </td>
+                                <td><%= trade.entryPrice %></td>
+                                <td><%= trade.positionSize %></td>
+                                <td><%= trade.stopLoss || '-' %></td>
+                                <td><%= trade.takeProfit || '-' %></td>
+                                <td>
+                                    <a href="/trades/close/<%= trade.id %>" class="btn btn-sm btn-warning">
+                                        <i class="fas fa-check"></i> Close
+                                    </a>
+                                </td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } else { %>
+                <p class="text-muted text-center py-3">
+                    <i class="fas fa-inbox"></i> No open positions
+                </p>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Trades -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-history text-info"></i> Recent Trades</h5>
+            </div>
+            <div class="card-body">
+                <% if (recentTrades.length > 0) { %>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Pair</th>
+                                <th>Direction</th>
+                                <th>Entry</th>
+                                <th>Exit</th>
+                                <th>P&L</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% recentTrades.forEach(trade => { %>
+                            <tr>
+                                <td><%= new Date(trade.date).toLocaleDateString() %></td>
+                                <td><strong><%= trade.currencyPair %></strong></td>
+                                <td>
+                                    <span class="badge <%= trade.direction === 'buy' ? 'bg-success' : 'bg-danger' %>">
+                                        <%= trade.direction.toUpperCase() %>
+                                    </span>
+                                </td>
+                                <td><%= trade.entryPrice %></td>
+                                <td><%= trade.exitPrice || '-' %></td>
+                                <td>
+                                    <% if (trade.netProfit) { %>
+                                        <span class="<%= trade.netProfit > 0 ? 'text-success' : 'text-danger' %>">
+                                            $<%= trade.netProfit.toFixed(2) %>
+                                        </span>
+                                    <% } else { %>
+                                        -
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <span class="badge <%= trade.status === 'closed' ? 'bg-secondary' : 'bg-warning' %>">
+                                        <%= trade.status %>
+                                    </span>
+                                </td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } else { %>
+                <p class="text-muted text-center py-3">
+                    <i class="fas fa-inbox"></i> No trades recorded yet. 
+                    <a href="/trades/add">Add your first trade</a>
+                </p>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Performance Chart
+const ctx = document.getElementById('performanceChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: <%= JSON.stringify(chartLabels) %>,
+        datasets: [{
+            label: 'Monthly P&L ($)',
+            data: <%= JSON.stringify(chartData) %>,
+            borderColor: 'rgb(75, 192, 192)',
+            backgroundColor: 'rgba(75, 192, 192, 0.1)',
+            tension: 0.1,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(0,0,0,0.05)'
+                }
+            }
+        }
+    }
+});
+</script>
+
+<%- include('../partials/footer') %>

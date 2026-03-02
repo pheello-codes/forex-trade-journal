@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+
+<div class="row mb-4">
+    <div class="col">
+        <h2><i class="fas fa-book"></i> Journal Entries</h2>
+    </div>
+    <div class="col-auto">
+        <!-- future add button -->
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <% if (entries && entries.length > 0) { %>
+            <ul class="list-group">
+                <% entries.forEach(entry=>{ %>
+                    <li class="list-group-item">
+                        <strong><%= new Date(entry.date).toLocaleDateString() %> - <%= entry.title %></strong>
+                        <p class="mb-0"><%= entry.content.substring(0,100) %>...</p>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } else { %>
+            <p class="text-muted text-center py-3">
+                <i class="fas fa-inbox"></i> No journal entries yet.
+            </p>
+        <% } %>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

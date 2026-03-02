@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+<div class="row mb-4">
+    <div class="col">
+        <h2><i class="fas fa-chart-pie"></i> Advanced Analytics</h2>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="GET" action="/analytics" class="row g-3">
+            <div class="col-md-3">
+                <label for="startDate" class="form-label">Start Date</label>
+                <input type="date" class="form-control" id="startDate" name="startDate" value="<%= filters.startDate || '' %>">
+            </div>
+            <div class="col-md-3">
+                <label for="endDate" class="form-label">End Date</label>
+                <input type="date" class="form-control" id="endDate" name="endDate" value="<%= filters.endDate || '' %>">
+            </div>
+            <div class="col-md-3">
+                <label for="currencyPair" class="form-label">Currency Pair</label>
+                <select class="form-select" id="currencyPair" name="currencyPair">
+                    <option value="">All</option>
+                    <% pairs.forEach(pair=>{ %>
+                        <option value="<%= pair %>" <%= filters.currencyPair===pair?'selected':'' %>><%= pair %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="col-md-3 align-self-end">
+                <button class="btn btn-primary w-100"><i class="fas fa-filter"></i> Filter</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h6>Total Trades</h6>
+                <h3><%= metrics.totalTrades %></h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h6>Win Rate</h6>
+                <h3><%= metrics.winRate %>%</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h6>Net Profit</h6>
+                <h3>$<%= metrics.netProfit %></h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Additional charts and tables could be added here -->
+
+<%- include('../partials/footer') %>
